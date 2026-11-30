@@ -200,11 +200,49 @@ EDIT FILES
     ↓
 git status
     ↓
-git add .
-    ↓
+git add .    ↓
 git commit -m "message"
     ↓
 git push
     ↓
 CHANGES UPLOADED TO GITHUB
 ```
+
+
+
+TEXT AND DATA TOOLS
+|                        pipe: send the output of one command into the next
+sort                     put lines in order
+uniq                     find repeated or unique lines (sort first!)
+tr 'A-Za-z' 'N-ZA-Mn-za-m'    ROT13 decode
+tr 'a-z' 'A-Z'                lowercase to uppercase
+base64 -d file           decode Base64
+xxd -r file > out        turn a hex dump back into binary
+COMPRESSION AND ARCHIVES
+gzip -d file.gz          decompress gzip (needs the .gz ending)
+bzip2 -d file.bz2        decompress bzip2 (needs the .bz2 ending)
+tar -tf file             list what's inside an archive
+tar -xf file             extract an archive
+Loop for unknown data: file -> pick tool -> unpack -> file again -> repeat
+
+NETWORK AND REMOTE
+ssh user@host -p PORT        log in to another machine
+ssh -i keyfile user@host     log in with a private key instead of a password
+scp -P PORT user@host:file dest    copy a file over SSH
+nc host port                 connect to a service on a port
+Ports: 22 SSH | 80 HTTP | 443 HTTPS
+
+REMEMBER
+- Base64 and ROT13 are encoding, NOT encryption. Anyone can reverse them.
+- Trust file, not the filename.
+- A private key is my identity, so only I may read it (chmod 600).
+- Filename with spaces: use quotes. Filename starting with a dash: use ./
+- Error message first: read it slowly, search the exact text.
+
+
+Level	Command	What it does
+10 → 11	base64 -d file	Decode base64
+11 → 12	cat file | tr 'A-Za-z' 'N-ZA-Mn-za-m'	ROT13 decode
+12 → 13	xxd -r, file, gzip -d, bzip2 -d, tar -xf	Hex → binary → decompress repeatedly
+13 → 14	ssh -i keyfile user@host	Log in with an SSH key
+14 → 15	echo "data" | nc host port	Send data to a network port
