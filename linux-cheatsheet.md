@@ -246,3 +246,26 @@ Level	Command	What it does
 12 → 13	xxd -r, file, gzip -d, bzip2 -d, tar -xf	Hex → binary → decompress repeatedly
 13 → 14	ssh -i keyfile user@host	Log in with an SSH key
 14 → 15	echo "data" | nc host port	Send data to a network port
+
+
+## Processes and system
+
+| Command | What it does |
+|---|---|
+| `ps aux` | List all running processes |
+| `ps aux \| grep name` | Find a specific process |
+| `top` | Live process view (`q` to quit) |
+| `htop` | Nicer live view (`q` to quit, `F9` to kill) |
+| `sleep 300 &` | Start a process in the background |
+| `kill <PID>` | Stop a process politely |
+| `kill -9 <PID>` | Force-stop a process (last resort) |
+| `df -h` | Show disk space |
+| `free -h` | Show memory usage |
+
+### Server troubleshooting checklist
+
+1. `df -h` — is the disk full?
+2. `free -h` — is memory exhausted?
+3. `htop` — is something eating CPU?
+4. `ps aux` — what's running?
+5. `kill <PID>` — stop the offender (then `kill -9` if needed)
