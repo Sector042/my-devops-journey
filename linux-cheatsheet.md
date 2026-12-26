@@ -269,3 +269,57 @@ Level	Command	What it does
 3. `htop` — is something eating CPU?
 4. `ps aux` — what's running?
 5. `kill <PID>` — stop the offender (then `kill -9` if needed)
+
+
+## Bash scripting basics
+
+| Thing | What it does |
+|---|---|
+| `#!/bin/bash` | Shebang — run this file with bash |
+| `chmod +x script.sh` | Make script executable |
+| `./script.sh` | Run the script |
+| `name="value"` | Set a variable (no spaces around =) |
+| `$name` | Read the variable |
+| `$(command)` | Run command, insert its output |
+| `$((age + 10))` | Do math |
+| `read name` | Wait for user input, store in $name |
+| `$1` | First argument passed to script |
+| `-z "$site"` | True if variable is empty |
+| `exit 1` | Stop script with error code |
+| `echo "text"` | Print text |
+
+### if statement
+
+```bash
+if [ "$x" -gt 10 ]; then
+    echo "big"
+elif [ "$x" -eq 10 ]; then
+    echo "ten"
+else
+    echo "small"
+fi
+
+
+
+## Pipes, awk, tr
+
+| Command | What it does |
+|---|---|
+| `cmd1 \| cmd2` | Send output of cmd1 into cmd2 |
+| `ls -l \| head -5` | First 5 lines of ls output |
+| `ls -l \| wc -l` | Count lines of ls output |
+| `ls -l \| grep ".sh"` | Filter lines containing ".sh" |
+| `df -h \| tail -3` | Last 3 lines of df output |
+| `df -h / \| awk 'NR==2 {print $5}'` | Use% of / (line 2, column 5) |
+| `awk '{print $1}'` | Print first column |
+| `awk 'NR==2 {print $5}'` | Print column 5 of line 2 |
+| `echo "48%" \| tr -d '%'` | Remove % character → "48" |
+| `usage=$(df -h / \| awk 'NR==2 {print $5}' \| tr -d '%')` | Store usage as plain number |
+| `ls -lhS ~ \| head -6` | 5 largest files in home dir |
+| `ls *.sh 2>/dev/null \| wc -l` | Count .sh files (hide errors) |
+
+**Remember:**
+- `NR==2` = line 2 (line 1 is usually a header)
+- `$5` = 5th column (count: 1 2 3 4 5)
+- `tr -d 'x'` = delete character x
+- `2>/dev/null` = throw away error messages
