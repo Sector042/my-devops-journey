@@ -323,3 +323,40 @@ fi
 - `$5` = 5th column (count: 1 2 3 4 5)
 - `tr -d 'x'` = delete character x
 - `2>/dev/null` = throw away error messages
+
+
+## Networking: curl
+
+`curl` is used to communicate with servers and inspect HTTP responses.
+
+| Command | Purpose |
+|---|---|
+| `curl https://example.com` | Retrieve webpage content. |
+| `curl -I https://example.com` | Display HTTP response headers. |
+| `curl -IL https://example.com` | Display headers and follow redirects. |
+| `curl -v https://example.com` | Show detailed connection and communication information. |
+| `curl -o file.html https://example.com` | Save response content to a file. |
+| `curl -L https://example.com` | Follow HTTP redirects. |
+
+### Common HTTP status codes
+
+- `200` — Successful request.
+- `301` — Permanent redirect.
+- `302` — Temporary redirect.
+- `400` — Bad request.
+- `401` — Unauthorized.
+- `403` — Forbidden.
+- `404` — Not found.
+- `500` — Internal server error.
+- `502` — Bad gateway.
+- `503` — Service unavailable.
+- `504` — Gateway timeout.
+
+### Common ports
+
+- `22` — SSH
+- `53` — DNS
+- `80` — HTTP
+- `443` — HTTPS
+- `3306` — MySQL
+- `5432` — PostgreSQL
